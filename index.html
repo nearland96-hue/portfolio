@@ -29,7 +29,7 @@ const works=[
 ['铁路车站','RAILWAY STATION','环境场景','Unreal Engine 5 · 风格化场景搭建','风格化车站的阶段性练习，主要推敲站房比例、穹顶轮廓和站台的空间关系。',[26,27,28,29,30,31,2,32]],
 ['硬表面机器人','MECHANICAL STUDY','硬表面','Blender · 教程跟练','跟随 Gleb Alexandrov 与 Aidy Burrows 的教程完成。练习修改器组合、卡线拓扑与迭代建模。',[3,4]],
 ['老家的楼梯','HOMETOWN STAIRCASE','环境场景','Blender · 实景复刻','根据自己拍摄的照片独立搭建，记录小时候生活的地方。2025 年 5 月左右开始，项目暂时搁置。',[5]],
-['角色造型','CHARACTER STUDY','角色与材质','Blender · 角色建模','对照参考图练习角色比例、发型和服装结构。角色设计来自参考图。',[6]],
+['Toto · 角色造型','TOTO','角色与材质','Blender / Substance 3D Painter','对照参考图练习角色比例、发型和服装结构。角色设计来自参考图。',[33,6,34,35,36,37]],
 ['晓 · 动漫角色建模','AKATSUKI','角色与材质','Blender / Substance 3D Painter','参考《记录的地平线》角色设定制作。',[8,9,10,11]]];
 const $=s=>document.getElementById(s),pad=n=>String(n).padStart(2,'0'),anim=e=>{e.classList.remove('enter');void e.offsetWidth;e.classList.add('enter')};
 let h=0,frame=0,all=works.flatMap((w,i)=>w[5].map(j=>[i,j]));
@@ -51,6 +51,9 @@ works.splice(3,0,['白昼围城 · Daylight Siege','DAYLIGHT SIEGE','网页游�
 images.push('rail-01.webp','rail-02.webp','rail-03.webp','rail-04.webp','rail-05.webp','rail-06.webp','rail-ref.webp');
 stages.push('初始白盒','基础配色','穹顶与屋面','色块调整','站台细节','建筑配色','场景参考图');
 notes.push('先用简单体块搭出站房、塔楼和站台，借助人形模型检查建筑尺度。','用浅绿色区分屋面和墙体，观察站房在蓝色天空下的轮廓。','把球形占位体改成分段穹顶，补上塔尖、窗洞和屋顶的高低变化。','在同一机位下尝试蓝色穹顶与黄绿色屋面的组合。','补上老虎窗、雨棚支架、站牌和广播喇叭，检查前景与站房的遮挡关系。','将主屋面调整为薄荷绿，用暖色墙面和窗框区分入口与侧翼。','这张图用于对照站房比例、色彩和远景构图。前七张展示 UE5 搭建进度。');
+images.push('toto0.webp','toto1.webp','toto2.webp','toto3.webp','toto4.webp');
+stages.push('姿态展示','配饰 UV 展开','头发与面部贴图','服装贴图','骨骼绑定');
+notes.push('在 Blender 中对比同一姿态下的两种着色效果。','为挎包、翅膀和装饰件展开 UV，检查贴图拉伸。','在 Substance 3D Painter 中绘制粉紫色发束的阴影、高光与眼睛细节。','绘制宽袖、裙摆和企鹅图案，检查贴图在模型上的效果。','在 Blender 中为四肢、发束、衣摆和尾巴设置骨骼，测试姿势。');
 all=works.flatMap((w,i)=>w[5].map(j=>[i,j]));function filter(c){$('grid').replaceChildren();for(let b of $('filters').children)b.setAttribute('aria-pressed',b.textContent===c);works.forEach(([name,en,cat,sw,,ids],i)=>{if(c!=='全部'&&c!==cat)return;let b=document.createElement('button');b.className='tile';b.innerHTML='<span class="frame"><img loading="lazy" src="'+images[ids[0]===26?2:ids[0]]+'" alt="'+name+'">'+(ids[0]===24?'<span class="play">游戏预览 · 2 图</span>':ids[0]===22?'<span class="play">▶　01:00</span>':ids[0]===19?'<span class="play">▶　00:20</span>':'')+'</span><strong>'+name+'</strong><em>'+sw+'　/　'+(ids[0]===22?'1 段视频 · 1 张图':ids[0]===19?'2 段视频 · 1 张图':pad(ids.length)+' 图')+'</em>';b.onclick=()=>openWork(i);$('grid').append(b)})}
 for(let c of ['全部',...new Set(works.map(w=>w[2]))]){let b=document.createElement('button');b.textContent=c;b.onclick=()=>filter(c);$('filters').append(b)}filter('全部');
 const dlg=$('light'),view=$('view'),big=$('big');
