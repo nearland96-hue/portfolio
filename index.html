@@ -33,27 +33,31 @@ const works=[
 ['晓 · 动漫角色建模','AKATSUKI','角色与材质','Blender / Substance 3D Painter','参考《记录的地平线》角色设定制作。',[8,9,10,11]]];
 const $=s=>document.getElementById(s),pad=n=>String(n).padStart(2,'0'),anim=e=>{e.classList.remove('enter');void e.offsetWidth;e.classList.add('enter')};
 let h=0,frame=0,all=works.flatMap((w,i)=>w[5].map(j=>[i,j]));
-function hero(d){h=(h+d+3)%3;let [name,en,,sw,,ids]=works[[0,2,4][h]];$('heroImg').src=images[ids[0]];$('heroImg').alt=name;$('cap').innerHTML='<small>'+en+'</small><h1>'+name+'</h1><p>'+sw+'</p>';$('num').textContent=pad(h+1)+' / 03';anim($('heroImg'));anim($('cap'))}
-$('prev').onclick=()=>hero(-1);$('next').onclick=()=>hero(1);$('cover').onclick=()=>openWork([0,2,4][h]);hero(0);
+function hero(d){h=(h+d+3)%3;let [name,en,,sw,,ids]=works[[0,3,5][h]];$('heroImg').src=images[ids[0]];$('heroImg').alt=name;$('cap').innerHTML='<small>'+en+'</small><h1>'+name+'</h1><p>'+sw+'</p>';$('num').textContent=pad(h+1)+' / 03';anim($('heroImg'));anim($('cap'))}
+$('prev').onclick=()=>hero(-1);$('next').onclick=()=>hero(1);$('cover').onclick=()=>openWork([0,3,5][h]);hero(0);
 works.splice(2,0,works.pop());
 images.push('goliath-2.webp','goliath-G.webp','goliath-work.webp');
 stages.push('燃烧废墟 · 期末成片','蓝色竞技场','Maya 工程视图');
 notes.push('使用课程提供的绑定怪兽模型，在 Maya 中练习跃起、砸地与落地缓冲。AI 参与动画制作和渲染。','同一段动作的另一版呈现。环形石台与冷色背景衬托出角色的动作轮廓。','Maya 时间轴共 480 帧，24 帧/秒。画面展示了角色、废墟场景和灯光的组织方式。');
 works.splice(1,0,['Goliath · 巨兽砸地','GOLIATH','三维动画','Maya / AI 辅助动画与渲染','三维动画课程练习',[19,20,21]]);
-all=works.flatMap((w,i)=>w[5].map(j=>[i,j]));function filter(c){$('grid').replaceChildren();for(let b of $('filters').children)b.setAttribute('aria-pressed',b.textContent===c);works.forEach(([name,en,cat,sw,,ids],i)=>{if(c!=='全部'&&c!==cat)return;let b=document.createElement('button');b.className='tile';b.innerHTML='<span class="frame"><img loading="lazy" src="'+images[ids[0]]+'" alt="'+name+'">'+(ids[0]===19?'<span class="play">▶　00:20</span>':'')+'</span><strong>'+name+'</strong><em>'+sw+'　/　'+(ids[0]===19?'2 段视频 · 1 张图':pad(ids.length)+' 图')+'</em>';b.onclick=()=>openWork(i);$('grid').append(b)})}
+images.push('paper.webp','paper-work.webp');
+stages.push('动画成片','AE 工程视图');
+notes.push('红纸剪出的蝴蝶飞过层叠的山峦，花纹与纸屑随镜头展开。全片 60 秒。','我在 After Effects 中把短片分成八段，从「纸上初遇」到「纸韵悠长」。画面停在第四段「纹样之美」。');
+works.splice(2,0,['非遗剪纸 · 动画短片','PAPER CUTTING','动态图形','After Effects · 剪纸动画','剪纸动画',[22,23]]);
+all=works.flatMap((w,i)=>w[5].map(j=>[i,j]));function filter(c){$('grid').replaceChildren();for(let b of $('filters').children)b.setAttribute('aria-pressed',b.textContent===c);works.forEach(([name,en,cat,sw,,ids],i)=>{if(c!=='全部'&&c!==cat)return;let b=document.createElement('button');b.className='tile';b.innerHTML='<span class="frame"><img loading="lazy" src="'+images[ids[0]]+'" alt="'+name+'">'+(ids[0]===22?'<span class="play">▶　01:00</span>':ids[0]===19?'<span class="play">▶　00:20</span>':'')+'</span><strong>'+name+'</strong><em>'+sw+'　/　'+(ids[0]===22?'1 段视频 · 1 张图':ids[0]===19?'2 段视频 · 1 张图':pad(ids.length)+' 图')+'</em>';b.onclick=()=>openWork(i);$('grid').append(b)})}
 for(let c of ['全部',...new Set(works.map(w=>w[2]))]){let b=document.createElement('button');b.textContent=c;b.onclick=()=>filter(c);$('filters').append(b)}filter('全部');
 const dlg=$('light'),view=$('view'),big=$('big');
 function zoom(z){view.classList.toggle('zoom',z);$('zoomBtn').textContent=z?'还原 −':'放大 ＋';view.scrollLeft=(view.scrollWidth-view.clientWidth)/2;view.scrollTop=(view.scrollHeight-view.clientHeight)/2}
 const player=$('player'),versions=$('versions');
 function stopMovie(){player.pause();player.removeAttribute('src');player.load()}
 dlg.addEventListener('close',stopMovie);
-Array.from(versions.children).forEach((btn,k)=>btn.onclick=()=>{frame=all.findIndex(x=>x[1]===19+k);show(0)});
+
 function show(d){frame=(frame+d+all.length)%all.length;let [i,j]=all[frame],w=works[i];zoom(false);
-let movie=j===19||j===20;
+let movie=j===19||j===20||j===22;
 if(player.hasAttribute('src'))stopMovie();
-player.hidden=!movie;big.hidden=movie;$('zoomBtn').hidden=movie;versions.hidden=j<19||j>21;
-Array.from(versions.children).forEach((btn,k)=>btn.classList.toggle('active',j===19+k));
-if(movie){player.poster=images[j];player.src=j===19?'goliath-2.mp4':'goliath-G.mp4';player.setAttribute('aria-label',stages[j-8]);player.play().catch(()=>{})}
+player.hidden=!movie;big.hidden=movie;$('zoomBtn').hidden=movie;versions.hidden=j<19||j>23;
+let base=j>=22?22:19;Array.from(versions.children).forEach((btn,k)=>{const label=(base===22?['动画成片','AE 工程图']:['废墟版','竞技场版','Maya 工程图'])[k];btn.hidden=!label;btn.textContent=label||'';btn.classList.toggle('active',j===base+k);btn.onclick=()=>{frame=all.findIndex(x=>x[1]===base+k);show(0)}});
+if(movie){player.poster=images[j];player.src=j===22?'paper.mp4':j===19?'goliath-2.mp4':'goliath-G.mp4';player.setAttribute('aria-label',stages[j-8]);player.play().catch(()=>{})}
 big.src=images[j];big.alt=w[0]+' '+(stages[j-8]||'');anim(big);$('idx').textContent=pad(w[5].indexOf(j)+1)+' / '+pad(w[5].length);$('title').textContent=w[0]+'　'+(j===0?'夜景渲染':j>=8?stages[j-8]:w[3])+(j===1?' · 制作过程':j===4?' · 白模':'');$('desc').textContent=notes[j-8]||w[4]}
 function openWork(i){frame=all.findIndex(x=>x[0]===i);dlg.showModal();show(0)}
 $('closeBtn').onclick=()=>dlg.close();$('back').onclick=()=>show(-1);$('forward').onclick=()=>show(1);big.onclick=$('zoomBtn').onclick=()=>zoom(!view.classList.contains('zoom'));dlg.onkeydown=e=>{if(e.target===player)return;if(e.key==='ArrowLeft')show(-1);if(e.key==='ArrowRight')show(1)};
